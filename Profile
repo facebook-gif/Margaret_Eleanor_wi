@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margaret Eleanor Whittaker | Facebook</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        fb: {
+                            blue: '#1877F2',
+                            blueHover: '#166FE5',
+                            bg: '#F0F2F5',
+                            darkBg: '#18191A',
+                            darkCard: '#242526',
+                            darkHover: '#3A3B3C',
+                            darkText: '#E4E6EB',
+                            darkMuted: '#B0B3B8',
+                            lightMuted: '#65676B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.5);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(107, 114, 128, 0.7);
+        }
+        /* Subtle fade-in animation for tabs and toast */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-fb-bg text-[#050505] dark:bg-fb-darkBg dark:text-fb-darkText font-sans antialiased transition-colors duration-200 min-h-screen">
+
+    <!-- ==================== TOP NAVIGATION BAR (VISITOR VIEW) ==================== -->
+    <header class="sticky top-0 z-40 h-14 bg-white dark:bg-fb-darkCard shadow-sm border-b border-gray-200/80 dark:border-gray-700/60 px-3 sm:px-4 flex items-center justify-between">
+        <!-- Left: Facebook Logo & Search -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-1 max-w-xs">
+            <a href="#" onclick="switchTab('posts'); return false;" class="shrink-0 w-10 h-10 rounded-full bg-fb-blue text-white flex items-center justify-center text-2xl font-bold shadow-sm hover:opacity-95 transition" title="Facebook">
+                <i class="fa-brands fa-facebook-f text-xl"></i>
+            </a>
+            <div class="relative hidden sm:block flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-fb-lightMuted dark:text-fb-darkMuted text-sm"></i>
+                <input type="text" placeholder="Search Facebook" class="w-full pl-9 pr-3 py-2 rounded-full bg-fb-bg dark:bg-fb-darkHover text-sm text-[#050505] dark:text-fb-darkText placeholder-fb-lightMuted dark:placeholder-fb-darkMuted focus:outline-none focus:ring-2 focus:ring-fb-blue/40 transition">
+            </div>
+            <button onclick="showToast('Search is limited in Visitor Mode')" class="sm:hidden w-10 h-10 rounded-full bg-fb-bg dark:bg-fb-darkHover flex items-center justify-center text-fb-lightMuted dark:text-fb-darkMuted" title="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+
+        <!-- Center: Navigation Icons (Desktop) -->
+        <nav class="hidden md:flex items-center justify-center gap-1 lg:gap-2 flex-1 max-w-xl h-full">
+            <button onclick="showToast('Viewing Margaret’s profile as a guest')" class="h-full px-6 lg:px-8 border-b-[3px] border-transparent hover:bg-gray-100 dark:hover:bg-fb-darkHover rounded-lg my-1 flex items-center justify-center text-fb-lightMuted dark:text-fb-darkMuted transition" title="Home">
+                <i class="fa-solid fa-house text-xl"></i>
+            </button>
+            <button onclick="showToast('Watch tab (Guest View)')" class="h-full px-6 lg:px-8 border-b-[3px] border-transparent hover:bg-gray-100 dark:hover:bg-fb-darkHover rounded-lg my-1 flex items-center justify-center text-fb-lightMuted dark:text-fb-darkMuted transition" title="Video">
+                <i class="fa-solid fa-tv text-xl"></i>
+            </button>
+            <button onclick="showToast('Marketplace (Guest View)')" class="h-full px-6 lg:px-8 border-b-[3px] border-transparent hover:bg-gray-100 dark:hover:bg-fb-darkHover rounded-lg my-1 flex items-center justify-center text-fb-lightMuted dark:text-fb-darkMuted transition" title="Marketplace">
+                <i class="fa-solid fa-store text-xl"></i>
+            </button>
+            <button onclick="switchTab('friends')" class="h-full px-6 lg:px-8 border-b-[3px] border-transparent hover:bg-gray-100 dark:hover:bg-fb-darkHover rounded-lg my-1 flex items-center justify-center text-fb-lightMuted dark:text-fb-darkMuted transition" title="Friends">
+                <i class="fa-solid fa-user-group text-xl"></i>
+            </button>
+            <button onclick="showToast('Gaming (Guest View)')" class="h-full px-6 lg:px-8 border-b-[3px] border-transparent hover:bg-gray-100 dark:hover:bg-fb-darkHover rounded-lg my-1 flex items-center justify-center text-fb-lightMuted dark:text-fb-darkMuted transition" title="Gaming">
+                <i class="fa-solid fa-gamepad text-xl"></i>
+            </button>
+        </nav>
+
+        <!-- Right: Theme Toggle, Visitor Badge & Neutral Guest Avatar -->
+        <div class="flex items-center gap-2 shrink-0">
+            <!-- Visitor Mode Pill (Subtle on larger screens) -->
+            <span class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 dark:bg-fb-darkHover text-xs font-medium text-fb-lightMuted dark:text-fb-darkMuted border border-gray-200 dark:border-gray-700/70">
+                <i class="fa-regular fa-eye text-[11px]"></i>
+                Visitor View
+            </span>
+
+            <!-- Light/Dark Mode Toggle -->
+            <button id="themeToggle" onclick="toggleTheme()" class="w-10 h-10 rounded-full bg-gray-200/80 dark:bg-fb-darkHover hover:bg-gray-300/80 dark:hover:bg-gray-600 flex items-center justify-center transition" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+                <i id="themeIcon" class="fa-solid fa-moon text-base text-gray-800 dark:text-yellow-300"></i>
+            </button>
+
+            <!-- Neutral Guest Visitor Silhouette Avatar -->
+            <button onclick="showToast('Viewing Margaret’s profile as a Guest Visitor')" class="w-10 h-10 rounded-full bg-gray-200/80 dark:bg-fb-darkHover hover:bg-gray-300/80 dark:hover:bg-gray-600 flex items-center justify-center text-fb-lightMuted dark:text-fb-darkMuted border border-gray-300 dark:border-gray-600 shrink-0 transition" title="Guest Visitor">
+                <i class="fa-solid fa-user text-base"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== PROFILE HEADER SECTION ==================== -->
+    <section class="bg-white dark:bg-fb-darkCard shadow-sm border-b border-gray-200 dark:border-gray-700/60">
+        <div class="max-w-[1095px] mx-auto">
+            <!-- Cover Photo Banner (Photo #1 - View Only, Opens Lightbox) -->
+            <div class="relative w-full h-48 sm:h-72 md:h-80 lg:h-[360px] bg-gradient-to-r from-emerald-800 via-teal-700 to-sky-800 sm:rounded-b-xl overflow-hidden group cursor-pointer" onclick="openLightbox(0)">
+                <img src="https://i.imgur.com/IAqzIks.jpeg"
+                     onerror="this.src='https://placehold.co/1200x400/2C5282/FFFFFF?text=Scenic+English+Countryside'"
+                     alt="English Countryside Cover Photo"
+                     class="w-full h-full object-cover object-center group-hover:scale-[1.01] transition duration-300">
+                <!-- Subtle gradient bottom overlay -->
+                <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/35 to-transparent"></div>
+            </div>
+
+            <!-- Profile Picture, Name, Bio & Visitor Action Buttons -->
+            <div class="px-4 sm:px-8 pb-3">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 -mt-16 sm:-mt-20 md:-mt-10 relative z-10 pb-4 border-b border-gray-200 dark:border-gray-700/60">
+                    <!-- Avatar + Name -->
+                    <div class="flex flex-col md:flex-row items-center md:items-end gap-4 md:gap-5 text-center md:text-left">
+                        <!-- Overlapping Circular Profile Picture (Photo #2 - View Only, Opens Lightbox) -->
+                        <div class="relative shrink-0 cursor-pointer group" onclick="openLightbox(1)">
+                            <div class="w-36 h-36 sm:w-40 sm:h-40 md:w-[168px] md:h-[168px] rounded-full border-4 border-white dark:border-fb-darkCard overflow-hidden bg-gray-200 shadow-md">
+                                <img src="https://i.imgur.com/6i0S7bC.jpeg"
+                                     onerror="this.src='https://placehold.co/400x400/1877F2/FFFFFF?text=Margaret+W.'"
+                                     alt="Margaret Eleanor Whittaker"
+                                     class="w-full h-full object-cover group-hover:brightness-95 transition">
+                            </div>
+                        </div>
+
+                        <!-- Name, Friend Count & Bio -->
+                        <div class="md:mb-2 max-w-lg">
+                            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Margaret Eleanor Whittaker</h1>
+                            <p class="text-sm font-semibold text-fb-lightMuted dark:text-fb-darkMuted mt-0.5 hover:underline cursor-pointer" onclick="switchTab('friends')">418 friends</p>
+                            <!-- Stacked Friend Avatars -->
+                            <div class="flex items-center justify-center md:justify-start -space-x-2 mt-2">
+                                <img src="https://i.imgur.com/H4vlapx.jpeg" alt="Elizabeth Clarke" title="Elizabeth Clarke" class="w-8 h-8 rounded-full border-2 border-white dark:border-fb-darkCard object-cover bg-amber-600">
+                                <img src="https://i.imgur.com/v35wWHR.jpeg" alt="Rev. Thomas Hughes" title="Rev. Thomas Hughes" class="w-8 h-8 rounded-full border-2 border-white dark:border-fb-darkCard object-cover bg-sky-600">
+                                <img src="https://i.imgur.com/vSuDicy.jpeg" alt="Catherine Bennett" title="Catherine Bennett" class="w-8 h-8 rounded-full border-2 border-white dark:border-fb-darkCard object-cover bg-rose-600">
+                                <img src="https://i.imgur.com/oPvESdA.jpeg" alt="Arthur Pendelton" title="Arthur Pendelton" class="w-8 h-8 rounded-full border-2 border-white dark:border-fb-darkCard object-cover bg-emerald-600">
+                                <img src="https://i.imgur.com/WUP1CCj.jpeg" alt="David Morrison" title="David Morrison" class="w-8 h-8 rounded-full border-2 border-white dark:border-fb-darkCard object-cover bg-indigo-600">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visitor Action Buttons (NO Edit Profile / NO Add to Story) -->
+                    <div class="flex items-center justify-center md:justify-end gap-2 shrink-0 flex-wrap mb-1 md:mb-3">
+                        <button id="friendBtn" onclick="toggleFriend()" class="px-4 py-2 rounded-md bg-gray-200 dark:bg-fb-darkHover hover:bg-gray-300 dark:hover:bg-gray-600 text-[#050505] dark:text-fb-darkText font-semibold text-sm flex items-center gap-2 transition shadow-sm">
+                            <i class="fa-solid fa-user-check"></i>
+                            <span>Friends</span>
+                        </button>
+                        <button onclick="openNoticeModal('Message Margaret Eleanor Whittaker', 'Messaging Margaret directly isn’t available in this visitor preview. On Facebook, you would open a Messenger thread from your account.')" class="px-4 py-2 rounded-md bg-fb-blue hover:bg-fb-blueHover text-white font-semibold text-sm flex items-center gap-2 transition shadow-sm">
+                            <i class="fa-brands fa-facebook-messenger"></i>
+                            <span>Message</span>
+                        </button>
+                        <!-- More (...) Dropdown Menu -->
+                        <div class="relative">
+                            <button id="moreBtn" onclick="toggleMoreMenu(event)" class="px-3 py-2 rounded-md bg-gray-200 dark:bg-fb-darkHover hover:bg-gray-300 dark:hover:bg-gray-600 text-[#050505] dark:text-fb-darkText font-semibold text-sm transition" title="More options" aria-haspopup="true" aria-expanded="false">
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </button>
+                            <div id="moreMenu" class="hidden absolute right-0 mt-2 w-60 bg-white dark:bg-fb-darkCard rounded-xl shadow-xl border border-gray-200 dark:border-gray-700/70 py-1.5 z-50 text-sm font-medium animate-fade-in">
+                                <button onclick="copyProfileLink()" class="w-full text-left px-4 py-2.5 hover:bg-gray-100 dark:hover:bg-fb-darkHover flex items-center gap-3 transition">
+                                    <i class="fa-solid fa-link text-fb-lightMuted dark:text-fb-darkMuted w-4 text-center"></i>
+                                    <span>Copy link to profile</span>
+                                </button>
+                                <button onclick="showToast('Support & report options opened'); closeMoreMenu();" class="w-full text-left px-4 py-2.5 hover:bg-gray-100 dark:hover:bg-fb-darkHover flex items-center gap-3 transition">
+                                    <i class="fa-solid fa-flag text-fb-lightMuted dark:text-fb-darkMuted w-4 text-center"></i>
+                                    <span>Find support or report</span>
+                                </button>
+                                <div class="my-1 border-t border-gray-200 dark:border-gray-700/60"></div>
+                                <button onclick="showToast('Margaret has been blocked (demo)'); closeMoreMenu();" class="w-full text-left px-4 py-2.5 hover:bg-gray-100 dark:hover:bg-fb-darkHover text-red-600 dark:text-red-400 flex items-center gap-3 transition">
+                                    <i class="fa-solid fa-ban w-4 text-center"></i>
+                                    <span>Block</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Navigation Tabs -->
+                <div class="flex items-center gap-1 pt-1 overflow-x-auto no-scrollbar">
+                    <button data-tab="posts" onclick="switchTab('posts')" class="tab-btn px-4 py-3 text-sm font-semibold rounded-t-md border-b-[3px] border-fb-blue text-fb-blue whitespace-nowrap transition">Posts</button>
+                    <button data-tab="about" onclick="switchTab('about')" class="tab-btn px-4 py-3 text-sm font-semibold rounded-md border-b-[3px] border-transparent text-fb-lightMuted dark:text-fb-darkMuted hover:bg-gray-100 dark:hover:bg-fb-darkHover whitespace-nowrap transition">About</button>
+                    <button data-tab="friends" onclick="switchTab('friends')" class="tab-btn px-4 py-3 text-sm font-semibold rounded-md border-b-[3px] border-transparent text-fb-lightMuted dark:text-fb-darkMuted hover:bg-gray-100 dark:hover:bg-fb-darkHover whitespace-nowrap transition">Friends</button>
+                    <button data-tab="photos" onclick="switchTab('photos')" class="tab-btn px-4 py-3 text-sm font-semibold rounded-md border-b-[3px] border-transparent text-fb-lightMuted dark:text-fb-darkMuted hover:bg-gray-100 dark:hover:bg-fb-darkHover whitespace-nowrap transition">Photos</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="max-w-[1095px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5">
+
+        <!-- ==================== TAB 1: POSTS ==================== -->
+        <div id="tab-posts" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-4 items-start animate-fade-in">
+            <!-- LEFT COLUMN: Intro Sidebar & Photos Grid (Read-Only) -->
+            <aside class="lg:col-span-5 space-y-4 lg:sticky lg:top-[72px]">
+                <!-- Intro Card -->
+                <div class="bg-white dark:bg-fb-darkCard rounded-xl shadow-sm p-4 border border-gray-200/70 dark:border-gray-700/50">
+                    <h2 class="text-xl font-bold mb-3">Intro</h2>
+                    <p class="text-center text-[15px] leading-relaxed pb-4 mb-4 border-b border-gray-200 dark:border-gray-700/60">
+                        "I love God. Grateful every day for grace, good tea, and my two sweet dogs, Barnaby &amp; Poppy."
+                    </p>
+                    <ul class="space-y-3 text-[15px]">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-briefcase text-fb-lightMuted dark:text-fb-darkMuted mt-1 w-5 text-center"></i>
+                            <span>Businesswoman &amp; Owner at <strong class="font-semibold">Whittaker Home &amp; Interiors Ltd.</strong></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-house text-fb-lightMuted dark:text-fb-darkMuted mt-1 w-5 text-center"></i>
+                            <span>Lives in <strong class="font-semibold">Cheltenham, Gloucestershire, UK</strong></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-heart text-fb-lightMuted dark:text-fb-darkMuted mt-1 w-5 text-center"></i>
+                            <span>Widowed</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-paw text-fb-lightMuted dark:text-fb-darkMuted mt-1 w-5 text-center"></i>
+                            <span>Proud mum to two Golden Retrievers: <strong class="font-semibold">Barnaby &amp; Poppy</strong></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-cake-candles text-fb-lightMuted dark:text-fb-darkMuted mt-1 w-5 text-center"></i>
+                            <span>56 years old</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-clock text-fb-lightMuted dark:text-fb-darkMuted mt-1 w-5 text-center"></i>
+                            <span>Joined Facebook in <strong class="font-semibold text-fb-blue">1997</strong></span>
+                        </li>
+                    </ul>
+                    <!-- Read-Only Visitor Button -->
+                    <button onclick="switchTab('about')" class="w-full mt-4 py-2 rounded-lg bg-gray-200 dark:bg-fb-darkHover hover:bg-gray-300 dark:hover:bg-gray-600 font-semibold text-sm transition">
+                        View all details
+                    </button>
+                </div>
+
+                <!-- Sidebar Photos Preview Card (All 6 Photos) -->
+                <div class="bg-white dark:bg-fb-darkCard rounded-xl shadow-sm p-4 border border-gray-200/70 dark:border-gray-700/50">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-xl font-bold">Photos</h2>
+                        <button onclick="switchTab('photos')" class="text-sm text-fb-blue hover:bg-blue-50 dark:hover:bg-blue-900/20 px-2.5 py-1.5 rounded-md font-medium transition">See all photos</button>
+                    </div>
+                    <div id="sidebarPhotosGrid" class="grid grid-cols-3 gap-1.5 rounded-xl overflow-hidden">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Subtle Footer Info -->
+                <footer class="px-2 text-xs text-fb-lightMuted dark:text-fb-darkMuted leading-relaxed">
+                    <p>Privacy · Terms · Advertising · Ad Choices · Cookies · More · Meta © 2026</p>
+                </footer>
+            </aside>
+
+            <!-- RIGHT COLUMN: Margaret's Feed Posts (NO Composer Box) -->
+            <div class="lg:col-span-7 space-y-4">
+                <!-- Posts Header Bar -->
+                <div class="bg-white dark:bg-fb-darkCard rounded-xl shadow-sm px-4 py-3 border border-gray-200/70 dark:border-gray-700/50 flex items-center justify-between">
+                    <h2 class="text-xl font-bold">Posts</h2>
+                    <button onclick="showToast('Viewing Margaret’s public timeline')" class="px-3 py-1.5 rounded-md bg-gray-200 dark:bg-fb-darkHover hover:bg-gray-300 dark:hover:bg-gray-600 text-sm font-semibold flex items-center gap-2 transition">
+                        <i class="fa-solid fa-sliders text-xs"></i>
+                        <span>Filters</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Feed Posts Container (11 Posts) -->
+                <div id="feedContainer" class="space-y-4">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Bottom Scroll Spinner & Notice Trigger -->
+                <div id="bottomSentinel" class="py-6 flex flex-col items-center justify-center text-center">
+                    <div id="bottomSpinner" class="hidden flex-col items-center gap-2 text-fb-lightMuted dark:text-fb-darkMuted">
+                        <div class="w-8 h-8 rounded-full border-[3px] border-gray-300 dark:border-gray-600 border-t-fb-blue animate-spin"></div>
+                        <span class="text-xs font-medium">Loading more posts...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 2: ABOUT ==================== -->
+        <div id="tab-about" class="tab-panel hidden animate-fade-in">
+            <div class="bg-white dark:bg-fb-darkCard rounded-xl shadow-sm border border-gray-200/70 dark:border-gray-700/50 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+                <!-- About Sub-nav -->
+                <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-gray-200 dark:border-gray-700/60 p-4 space-y-1">
+                    <h2 class="text-xl font-bold px-2 mb-3">About</h2>
+                    <div class="px-3 py-2 rounded-lg bg-blue-50 dark:bg-blue-900/25 text-fb-blue font-semibold text-sm">Overview</div>
+                    <div class="px-3 py-2 rounded-lg text-fb-lightMuted dark:text-fb-darkMuted text-sm">Work and education</div>
+                    <div class="px-3 py-2 rounded-lg text-fb-lightMuted dark:text-fb-darkMuted text-sm">Places lived</div>
+                    <div class="px-3 py-2 rounded-lg text-fb-lightMuted dark:text-fb-darkMuted text-sm">Family and relationships</div>
+                    <div class="px-3 py-2 rounded-lg text-fb-lightMuted dark:text-fb-darkMuted text-sm">Details about Margaret</div>
+                </div>
+                <!-- About Content -->
+                <div class="md:col-span-8 p-5 sm:p-6 space-y-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-fb-darkHover flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-briefcase text-fb-lightMuted dark:text-fb-darkMuted"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-[15px]">Businesswoman &amp; Owner at Whittaker Home &amp; Interiors Ltd.</p>
+                            <p class="text-xs text-fb-lightMuted dark:text-fb-darkMuted mt-0.5">Boutique interiors &amp; bespoke furnishings · Cheltenham, UK</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-fb-darkHover flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-house text-fb-lightMuted dark:text-fb-darkMuted"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-[15px]">Lives in Cheltenham, Gloucestershire, United Kingdom</p>
+                            <p class="text-xs text-fb-lightMuted dark:text-fb-darkMuted mt-0.5">The Cotswolds</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-fb-darkHover flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-heart text-fb-lightMuted dark:text-fb-darkMuted"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-[15px]">Widowed</p>
+                            <p class="text-xs text-fb-lightMuted dark:text-fb-darkMuted mt-0.5">Forever grateful for the years shared with Arthur</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-fb-darkHover flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-paw text-fb-lightMuted dark:text-fb-darkMuted"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-[15px]">Two Golden Retrievers: Barnaby &amp; Poppy</p>
+                            <p class="text-xs text-fb-lightMuted dark:text-fb-darkMuted mt-0.5">Morning walks through Pittville Park are our daily blessing</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-fb-darkHover flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-cross text-fb-lightMuted dark:text-fb-darkMuted"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-[15px]">Faith</p>
+                            <p class="text-xs text-fb-lightMuted dark:text-fb-darkMuted mt-0.5">I love God. Grateful every day for grace, good tea, and my two sweet dogs, Barnaby &amp; Poppy.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-900/25 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-clock text-fb-blue"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-[15px]">Joined Facebook in <span class="text-fb-blue">1997</span></p>
+                            <p class="text-xs text-fb-lightMuted dark:text-fb-darkMuted mt-0.5">56 years old</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 3: FRIENDS ==================== -->
+        <div id="tab-friends" class="tab-panel hidden animate-fade-in">
+            <div class="bg-white dark:bg-fb-darkCard rounded-xl shadow-sm p-4 sm:p-5 border border-gray-200/70 dark:border-gray-700/50">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-xl font-bold">Friends</h2>
+                        <p class="text-sm text-fb-lightMuted dark:text-fb-darkMuted">418 friends</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="friendsGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 4: PHOTOS ==================== -->
+        <div id="tab-photos" class="tab-panel hidden animate-fade-in">
+            <div class="bg-white dark:bg-fb-darkCard rounded-xl shadow-sm p-4 sm:p-5 border border-gray-200/70 dark:border-gray-700/50">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-xl font-bold">Photos</h2>
+                        <p class="text-sm text-fb-lightMuted dark:text-fb-darkMuted">6 photos</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3" id="allPhotosGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== INFORMATIONAL NOTICE MODAL ==================== -->
+    <div id="noticeModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[1px] flex items-center justify-center p-4" onclick="closeNoticeModal(event)">
+        <div class="w-full max-w-md bg-white dark:bg-fb-darkCard rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700/70 overflow-hidden animate-fade-in" onclick="event.stopPropagation()">
+            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-700/60 flex items-center justify-between">
+                <h3 id="noticeTitle" class="text-lg font-bold">Visitor Notice</h3>
+                <button onclick="closeNoticeModal(event, true)" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-fb-darkHover hover:bg-gray-200 dark:hover:bg-gray-600 flex items-center justify-center text-fb-lightMuted dark:text-fb-darkMuted transition" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-3">
+                <p id="noticeMessage" class="text-sm leading-relaxed text-fb-lightMuted dark:text-fb-darkMuted"></p>
+            </div>
+            <div class="px-5 py-3.5 bg-gray-50 dark:bg-fb-darkHover/40 border-t border-gray-200 dark:border-gray-700/60 flex justify-end">
+                <button onclick="closeNoticeModal(event, true)" class="px-4 py-2 rounded-lg bg-fb-blue hover:bg-fb-blueHover text-white text-sm font-semibold transition">
+                    Got it
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FULL-SCREEN LIGHTBOX MODAL ==================== -->
+    <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <button onclick="closeLightbox(event, true)" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition" title="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <button onclick="navigateLightbox(-1, event)" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition" title="Previous">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="max-w-4xl max-h-[85vh] flex flex-col items-center gap-3" onclick="event.stopPropagation()">
+            <img id="lightboxImg" src="" alt="" class="max-h-[75vh] max-w-full rounded-lg object-contain shadow-2xl">
+            <p id="lightboxCaption" class="text-white/90 text-sm text-center max-w-xl px-4"></p>
+            <span id="lightboxCounter" class="text-white/50 text-xs"></span>
+        </div>
+        <button onclick="navigateLightbox(1, event)" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition" title="Next">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#242526] text-white text-sm font-medium px-4 py-2.5 rounded-lg shadow-xl border border-gray-700 animate-fade-in">
+        <span id="toastText"></span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Comment Avatars Pool
+        const commentAvatars = [
+            'https://i.imgur.com/oYtr5jC.jpeg',
+            'https://i.imgur.com/v1s0hTy.jpeg',
+            'https://i.imgur.com/OrHwedw.jpeg',
+            'https://i.imgur.com/fYgfi8A.jpeg',
+            'https://i.imgur.com/IH2vBJg.jpeg',
+            'https://i.imgur.com/dZZGAJB.jpeg',
+            'https://i.imgur.com/9T32gTZ.jpeg',
+            'https://i.imgur.com/5zxQBmb.jpeg',
+            'https://i.imgur.com/EJMaqN8.jpeg',
+            'https://i.imgur.com/E77qeSR.jpeg',
+            'https://i.imgur.com/nxZiTBn.jpeg',
+            'https://i.imgur.com/qnTFrak.jpeg'
+        ];
+
+        // 6 Curated Distinct Photos
+        const photos = [
+            {
+                src: 'https://i.imgur.com/IAqzIks.jpeg',
+                fallback: 'https://placehold.co/1200x400/2C5282/FFFFFF?text=Scenic+English+Countryside',
+                caption: 'Peaceful countryside morning — God’s creation never ceases to amaze me.'
+            },
+            {
+                src: 'https://i.imgur.com/6i0S7bC.jpeg',
+                fallback: 'https://placehold.co/400x400/1877F2/FFFFFF?text=Margaret+W.',
+                caption: 'Margaret Eleanor Whittaker — Cheltenham, Gloucestershire, UK'
+            },
+            {
+                src: 'https://i.imgur.com/KZdoELe.jpeg',
+                fallback: 'https://placehold.co/600x400/D97706/FFFFFF?text=Barnaby+%26+Poppy',
+                caption: 'My two sweet Golden Retrievers, Barnaby & Poppy, enjoying the morning sunshine in Pittville Park.'
+            },
+            {
+                src: 'https://i.imgur.com/lXx4kBn.jpeg',
+                fallback: 'https://placehold.co/600x400/4B5563/FFFFFF?text=Whittaker+Home+%26+Interiors',
+                caption: 'Fresh styling at the Whittaker Home & Interiors Ltd. showroom this week.'
+            },
+            {
+                src: 'https://i.imgur.com/o2MZc0m.jpeg',
+                fallback: 'https://placehold.co/600x400/92400E/FFFFFF?text=Morning+Tea+%26+Grace',
+                caption: 'A quiet cup of Earl Grey tea and a morning devotional before the day begins. Truly grateful.'
+            },
+            {
+                src: 'https://i.imgur.com/gheIJvO.jpeg',
+                fallback: 'https://placehold.co/600x400/0F766E/FFFFFF?text=Eatery+%26+Gift+Cards',
+                caption: 'A ton of cash-redeemable gift cards ready for our wonderful customers at the eatery!'
+            }
+        ];
+
+        // 11 Feed Posts (Strictly Margaret's posts, commentCount 10-60)
+        const posts = [
+            {
+                id: 1,
+                time: '2 hrs · Cheltenham, UK',
+                icon: 'fa-earth-europe',
+                text: 'Keeping warm this winter with my dear first daughter, both of us proudly wearing our brand-new company logo hats! Seeing the business grow alongside the people I love most is such a wonderful blessing. Thank you, Lord, for family and grace. ❤️',
+                photoIndex: 2,
+                likes: 47,
+                liked: false,
+                commentCount: 18,
+                comments: [
+                    { author: 'Elizabeth Clarke', initials: 'EC', color: 'bg-amber-600', avatar: commentAvatars[0], text: 'They are looking so happy, Margaret! See you at church on Sunday.' }
+                ]
+            },
+            {
+                id: 2,
+                time: 'Yesterday at 10:30 · Cheltenham, UK',
+                icon: 'fa-earth-europe',
+                text: 'Just restocked a whole ton of gift cards for our eatery—and yes, they are all redeemable for cash too! I mostly keep them on hand to give back to our wonderful customers because I truly care about every single one of you. Always remember, God loves people who love other people. Drop by soon! 🙏❤️',
+                photoIndex: 5,
+                likes: 96,
+                liked: false,
+                commentCount: 54,
+                comments: [
+                    { author: 'Elizabeth Clarke', initials: 'EC', color: 'bg-amber-600', avatar: commentAvatars[1], text: 'Such a generous heart, Margaret! You are always blessing everyone around you.' }
+                ]
+            },
+            {
+                id: 3,
+                time: 'Yesterday at 16:40 · Whittaker Home & Interiors Ltd.',
+                icon: 'fa-earth-europe',
+                text: 'Dear friends, I’m humbly asking you to join me in supporting our fundraiser to help these wonderful students. I felt led in my heart to donate 11,000 Euros as part of doing God’s work, and every little gift makes a real difference in a young person’s life. Please consider giving whatever you can today—God loves a cheerful giver! 🙏❤️',
+                photoIndex: 3,
+                likes: 82,
+                liked: false,
+                commentCount: 27,
+                comments: [
+                    { author: 'Catherine Bennett', initials: 'CB', color: 'bg-rose-600', avatar: commentAvatars[2], text: 'Absolutely gorgeous, Margaret! Your eye for interiors is unmatched.' }
+                ]
+            },
+            {
+                id: 4,
+                time: '14 December at 07:15 · Cheltenham, UK',
+                icon: 'fa-earth-europe',
+                text: 'Grabbed a quick photo with my wonderful pastor right after church service today. What an uplifting and timely message—feeling refreshed, encouraged, and deeply grateful for our church family. Have a blessed Sunday, everyone! 🙏☀️',
+                photoIndex: 4,
+                likes: 63,
+                liked: false,
+                commentCount: 14,
+                comments: [
+                    { author: 'Rev. Thomas Hughes', initials: 'TH', color: 'bg-sky-600', avatar: commentAvatars[3], text: 'Amen, Margaret. Wishing you a peaceful and blessed week ahead.' }
+                ]
+            },
+            {
+                id: 5,
+                time: '11 December at 11:20 · The Cotswolds',
+                icon: 'fa-earth-europe',
+                text: 'A lovely day down by the beach with my precious family—nothing quite like the sea breeze and good laughter to remind you of God’s goodness! (Don’t worry, Barnaby & Poppy were right there with us too, just running around out of frame as usual! 🐾🌊)',
+                photoIndex: 0,
+                likes: 91,
+                liked: false,
+                commentCount: 31,
+                comments: [
+                    { author: 'Arthur Pendelton', initials: 'AP', color: 'bg-emerald-600', avatar: commentAvatars[4], text: 'What a marvellous view, Margaret! Gloucestershire at its very finest.' }
+                ]
+            },
+            {
+                id: 6,
+                time: '8 December at 18:05 · Cheltenham, UK',
+                icon: 'fa-earth-europe',
+                text: 'A wonderful evening at the parish charity bake sale! Thank you to everyone who stopped by and bought a lemon drizzle cake. Together we raised over £640 for the local community pantry. Praise God!',
+                photoIndex: null,
+                likes: 114,
+                liked: false,
+                commentCount: 42,
+                comments: [
+                    { author: 'Sarah Jenkins', initials: 'SJ', color: 'bg-teal-600', avatar: commentAvatars[5], text: 'Your lemon drizzle is always the first to sell out, Margaret!' }
+                ]
+            },
+            {
+                id: 7,
+                time: '5 December at 09:30 · Cheltenham, UK',
+                icon: 'fa-earth-europe',
+                text: 'I still can’t quite believe I’ve been on Facebook since 1997—how quickly the years fly! Grateful for every dear friend I’ve kept in touch with across the miles. Wishing you all a gentle start to the weekend.',
+                photoIndex: 1,
+                likes: 76,
+                liked: false,
+                commentCount: 22,
+                comments: [
+                    { author: 'David Morrison', initials: 'DM', color: 'bg-indigo-600', avatar: commentAvatars[6], text: 'Always lovely seeing your updates, Margaret. You haven’t aged a day!' }
+                ]
+            },
+            {
+                id: 8,
+                time: '2 December at 14:12 · Whittaker Home & Interiors Ltd.',
+                icon: 'fa-earth-europe',
+                text: 'Just finished a lovely bespoke living room consultation for a young couple moving into their first home near Montpellier. Helping families turn a house into a warm, peaceful sanctuary is truly my favourite part of the job.',
+                photoIndex: null,
+                likes: 58,
+                liked: false,
+                commentCount: 12,
+                comments: [
+                    { author: 'Catherine Bennett', initials: 'CB', color: 'bg-rose-600', avatar: commentAvatars[7], text: 'They are in the very best hands with you!' }
+                ]
+            },
+            {
+                id: 9,
+                time: '29 November at 08:45 · Cheltenham, UK',
+                icon: 'fa-earth-europe',
+                text: 'Psalm 46:10 — "Be still, and know that I am God." Holding onto that verse this Sunday morning. Sending love and prayers to anyone who might be missing someone dear today.',
+                photoIndex: null,
+                likes: 129,
+                liked: false,
+                commentCount: 48,
+                comments: [
+                    { author: 'Elizabeth Clarke', initials: 'EC', color: 'bg-amber-600', avatar: commentAvatars[8], text: 'Thinking of you and Arthur today, dear friend. Sending a big hug.' },
+                    { author: 'Rev. Thomas Hughes', initials: 'TH', color: 'bg-sky-600', avatar: commentAvatars[9], text: 'Such comforting words, Margaret. God bless you.' }
+                ]
+            },
+            {
+                id: 10,
+                time: '24 November at 15:50 · Pittville Park, Cheltenham',
+                icon: 'fa-earth-europe',
+                text: 'Barnaby managed to find the only muddy puddle left in the entire park, and Poppy looked thoroughly unimpressed with her brother. Never a dull moment with these two!',
+                photoIndex: null,
+                likes: 69,
+                liked: false,
+                commentCount: 16,
+                comments: [
+                    { author: 'Sarah Jenkins', initials: 'SJ', color: 'bg-teal-600', avatar: commentAvatars[10], text: 'Classic Barnaby! Hope the bath wasn’t too much trouble!' }
+                ]
+            },
+            {
+                id: 11,
+                time: '19 November at 19:20 · Cheltenham, UK',
+                icon: 'fa-earth-europe',
+                text: 'Cosy evening indoors with a freshly brewed cup of tea, soft lamplight, and two sleepy Golden Retrievers curled up at my feet. My heart is full. Have a blessed evening, everyone.',
+                photoIndex: null,
+                likes: 85,
+                liked: false,
+                commentCount: 25,
+                comments: [
+                    { author: 'Arthur Pendelton', initials: 'AP', color: 'bg-emerald-600', avatar: commentAvatars[11], text: 'Sounds like absolute bliss, Margaret. Goodnight!' }
+                ]
+            }
+        ];
+
+        const friends = [
+            { name: 'Elizabeth Clarke', mutual: '42 mutual friends', initials: 'EC', color: 'bg-amber-600', avatar: 'https://i.imgur.com/H4vlapx.jpeg' },
+            { name: 'Rev. Thomas Hughes', mutual: '38 mutual friends', initials: 'TH', color: 'bg-sky-600', avatar: 'https://i.imgur.com/v35wWHR.jpeg' },
+            { name: 'Catherine Bennett', mutual: '29 mutual friends', initials: 'CB', color: 'bg-rose-600', avatar: 'https://i.imgur.com/vSuDicy.jpeg' },
+            { name: 'Arthur Pendelton', mutual: '19 mutual friends', initials: 'AP', color: 'bg-emerald-600', avatar: 'https://i.imgur.com/oPvESdA.jpeg' },
+            { name: 'David Morrison', mutual: '15 mutual friends', initials: 'DM', color: 'bg-indigo-600', avatar: 'https://i.imgur.com/WUP1CCj.jpeg' },
+            { name: 'Sarah Jenkins', mutual: '24 mutual friends', initials: 'SJ', color: 'bg-teal-600', avatar: 'https://i.imgur.com/dm4MjnW.jpeg' }
+        ];
+
+        let currentLightboxIndex = 0;
+        let isFriends = true;
+        let bottomLoadTriggered = false;
+        let bottomLoadTimer = null;
+
+        // Render Sidebar Photos (All 6)
+        function renderSidebarPhotos() {
+            const container = document.getElementById('sidebarPhotosGrid');
+            container.innerHTML = photos.map((p, i) => `
+                <button onclick="openLightbox(${i})" class="aspect-square overflow-hidden bg-gray-200 dark:bg-gray-700 group focus:outline-none">
+                    <img src="${p.src}" onerror="this.src='${p.fallback}'" alt="Photo ${i + 1}" class="w-full h-full object-cover group-hover:scale-105 transition duration-200">
+                </button>
+            `).join('');
+        }
+
+        // Render Full Photos Tab
+        function renderAllPhotosTab() {
+            const container = document.getElementById('allPhotosGrid');
+            container.innerHTML = photos.map((p, i) => `
+                <button onclick="openLightbox(${i})" class="aspect-square rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-700 group focus:outline-none shadow-sm">
+                    <img src="${p.src}" onerror="this.src='${p.fallback}'" alt="Photo ${i + 1}" class="w-full h-full object-cover group-hover:scale-105 transition duration-200">
+                </button>
+            `).join('');
+        }
+
+        // Render Friends Tab
+        function renderFriendsTab() {
+            const container = document.getElementById('friendsGrid');
+            container.innerHTML = friends.map(f => {
+                const avatarHtml = f.avatar
+                    ? `<img src="${f.avatar}" alt="${f.name}" class="w-16 h-16 rounded-lg object-cover shrink-0 bg-gray-200 dark:bg-gray-700" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="w-16 h-16 rounded-lg ${f.color} text-white font-bold text-xl items-center justify-center shrink-0" style="display:none;">${f.initials}</div>`
+                    : `<div class="w-16 h-16 rounded-lg ${f.color} text-white font-bold text-xl flex items-center justify-center shrink-0">${f.initials}</div>`;
+                return `
+                <div class="flex items-center gap-3 p-3 rounded-xl border border-gray-200/80 dark:border-gray-700/60 hover:bg-gray-50 dark:hover:bg-fb-darkHover/50 transition">
+                    ${avatarHtml}
+                    <div class="min-w-0 flex-1">
+                        <p class="font-semibold text-[15px] truncate">${f.name}</p>
+                        <p class="text-xs text-fb-lightMuted dark:text-fb-darkMuted">${f.mutual}</p>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        // Render Feed Posts (11 Posts)
+        function renderFeed() {
+            const container = document.getElementById('feedContainer');
+            container.innerHTML = posts.map(post => {
+                const hasPhoto = post.photoIndex !== null && photos[post.photoIndex];
+                const photoHtml = hasPhoto ? `
+                    <!-- Post Image (Opens Lightbox) -->
+                    <div class="bg-black/5 dark:bg-black/20 cursor-pointer overflow-hidden" onclick="openLightbox(${post.photoIndex})">
+                        <img src="${photos[post.photoIndex].src}" onerror="this.src='${photos[post.photoIndex].fallback}'" alt="Post Photo" class="w-full max-h-[460px] object-cover hover:brightness-[0.97] transition">
+                    </div>
+                ` : '';
+
+                const commentsHtml = post.comments.map(c => {
+                    const cAvatarHtml = c.avatar
+                        ? `<img src="${c.avatar}" alt="${c.author}" class="w-8 h-8 rounded-full object-cover shrink-0 bg-gray-200 dark:bg-gray-700" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="w-8 h-8 rounded-full ${c.color} text-white text-xs font-bold items-center justify-center shrink-0" style="display:none;">${c.initials}</div>`
+                        : `<div class="w-8 h-8 rounded-full ${c.color} text-white text-xs font-bold flex items-center justify-center shrink-0">${c.initials}</div>`;
+                    return `
+                    <div class="flex items-start gap-2">
+                        ${cAvatarHtml}
+                        <div class="bg-fb-bg dark:bg-fb-darkHover rounded-2xl px-3 py-2 max-w-[85%]">
+                            <p class="text-xs font-semibold">${c.author}</p>
+                            <p class="text-sm leading-snug mt-0.5">${c.text}</p>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+
+                return `
+                <article class="bg-white dark:bg-fb-darkCard rounded-xl shadow-sm border border-gray-200/70 dark:border-gray-700/50 overflow-hidden">
+                    <!-- Post Header -->
+                    <div class="p-4 pb-3 flex items-center gap-3">
+                        <img src="${photos[1].src}" onerror="this.src='${photos[1].fallback}'" alt="Margaret" class="w-10 h-10 rounded-full object-cover cursor-pointer" onclick="openLightbox(1)">
+                        <div class="flex-1 min-w-0">
+                            <p class="font-semibold text-[15px] leading-tight">Margaret Eleanor Whittaker</p>
+                            <p class="text-xs text-fb-lightMuted dark:text-fb-darkMuted mt-0.5 flex items-center gap-1.5">
+                                <span>${post.time}</span> · <i class="fa-solid ${post.icon}"></i>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Post Text -->
+                    <p class="px-4 pb-3 text-[15px] leading-relaxed">${post.text}</p>
+
+                    ${photoHtml}
+
+                    <!-- Reaction Counts -->
+                    <div class="px-4 py-2.5 flex items-center justify-between text-xs text-fb-lightMuted dark:text-fb-darkMuted border-b border-gray-200 dark:border-gray-700/60">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-5 h-5 rounded-full bg-fb-blue text-white flex items-center justify-center text-[10px]">
+                                <i class="fa-solid fa-thumbs-up"></i>
+                            </span>
+                            <span>${post.likes}</span>
+                        </div>
+                        <span>${post.commentCount} ${post.commentCount === 1 ? 'comment' : 'comments'}</span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="px-2 py-1 grid grid-cols-3 gap-1 border-b border-gray-200 dark:border-gray-700/60">
+                        <button onclick="toggleLike(${post.id})" class="py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-fb-darkHover flex items-center justify-center gap-2 text-sm font-semibold transition ${post.liked ? 'text-fb-blue' : 'text-fb-lightMuted dark:text-fb-darkMuted'}">
+                            <i class="${post.liked ? 'fa-solid' : 'fa-regular'} fa-thumbs-up"></i>
+                            <span>Like</span>
+                        </button>
+                        <button onclick="openNoticeModal('Sign in to Facebook', 'Please sign in to your Facebook account to comment on Margaret’s posts.')" class="py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-fb-darkHover flex items-center justify-center gap-2 text-sm font-semibold text-fb-lightMuted dark:text-fb-darkMuted transition">
+                            <i class="fa-regular fa-comment"></i>
+                            <span>Comment</span>
+                        </button>
+                        <button onclick="showToast('Post link copied to clipboard!')" class="py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-fb-darkHover flex items-center justify-center gap-2 text-sm font-semibold text-fb-lightMuted dark:text-fb-darkMuted transition">
+                            <i class="fa-solid fa-share"></i>
+                            <span>Share</span>
+                        </button>
+                    </div>
+
+                    <!-- Comments Section (Guest Visitor Mode) -->
+                    <div class="p-4 space-y-3">
+                        <div class="space-y-2.5">${commentsHtml}</div>
+                        <form onsubmit="addComment(event, ${post.id})" class="flex items-center gap-2 pt-1">
+                            <!-- Neutral Guest Visitor Silhouette Avatar -->
+                            <div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-fb-darkHover text-fb-lightMuted dark:text-fb-darkMuted text-xs flex items-center justify-center border border-gray-300 dark:border-gray-600 shrink-0" title="Guest Visitor">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <div class="flex-1 relative">
+                                <input id="comment-input-${post.id}" type="text" onfocus="this.blur(); openNoticeModal('Sign in to Facebook', 'Please sign in to your Facebook account to comment on Margaret’s posts.')" placeholder="Write a comment as a visitor..." class="w-full rounded-full bg-fb-bg dark:bg-fb-darkHover text-sm px-3.5 py-2 pr-10 focus:outline-none focus:ring-2 focus:ring-fb-blue/40">
+                                <button type="submit" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-fb-blue hover:text-fb-blueHover text-sm p-1" title="Post comment">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        // Interactive Like Toggle
+        function toggleLike(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+            post.liked = !post.liked;
+            post.likes += post.liked ? 1 : -1;
+            renderFeed();
+        }
+
+        // Add Comment as Guest Visitor
+        function addComment(e, postId) {
+            e.preventDefault();
+            openNoticeModal('Sign in to Facebook', 'Please sign in to your Facebook account to comment on Margaret’s posts.');
+        }
+
+        // Friends Button Toggle
+        function toggleFriend() {
+            isFriends = !isFriends;
+            const btn = document.getElementById('friendBtn');
+            if (isFriends) {
+                btn.className = 'px-4 py-2 rounded-md bg-gray-200 dark:bg-fb-darkHover hover:bg-gray-300 dark:hover:bg-gray-600 text-[#050505] dark:text-fb-darkText font-semibold text-sm flex items-center gap-2 transition shadow-sm';
+                btn.innerHTML = '<i class="fa-solid fa-user-check"></i><span>Friends</span>';
+                showToast('Friends with Margaret Eleanor Whittaker');
+            } else {
+                btn.className = 'px-4 py-2 rounded-md bg-fb-blue hover:bg-fb-blueHover text-white font-semibold text-sm flex items-center gap-2 transition shadow-sm';
+                btn.innerHTML = '<i class="fa-solid fa-user-plus"></i><span>Add friend</span>';
+                showToast('Removed from friends (preview)');
+            }
+        }
+
+        // Informational Modal Controls
+        function openNoticeModal(title, message) {
+            document.getElementById('noticeTitle').textContent = title;
+            document.getElementById('noticeMessage').textContent = message;
+            document.getElementById('noticeModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeNoticeModal(e, force = false) {
+            if (force || e.target.id === 'noticeModal') {
+                document.getElementById('noticeModal').classList.add('hidden');
+                if (document.getElementById('lightbox').classList.contains('hidden')) {
+                    document.body.style.overflow = '';
+                }
+            }
+        }
+
+        // Scroll to Bottom -> 5-Second Spinner -> Modal Notice
+        function checkBottomScroll() {
+            const postsTabVisible = !document.getElementById('tab-posts').classList.contains('hidden');
+            if (!postsTabVisible || bottomLoadTriggered) return;
+
+            const scrollPos = window.innerHeight + window.scrollY;
+            const threshold = document.documentElement.scrollHeight - 40;
+
+            if (scrollPos >= threshold) {
+                bottomLoadTriggered = true;
+                const spinner = document.getElementById('bottomSpinner');
+                spinner.classList.remove('hidden');
+                spinner.classList.add('flex');
+
+                bottomLoadTimer = setTimeout(() => {
+                    spinner.classList.add('hidden');
+                    spinner.classList.remove('flex');
+                    openNoticeModal(
+                        'See More on Facebook',
+                        'You have reached the end of the 11 sample posts in this visitor preview. Full timeline history and direct messaging are only available when signed in on Facebook.'
+                    );
+                }, 5000);
+            }
+        }
+
+        window.addEventListener('scroll', checkBottomScroll, { passive: true });
+
+        // More (...) Dropdown Menu
+        function toggleMoreMenu(e) {
+            e.stopPropagation();
+            const menu = document.getElementById('moreMenu');
+            const btn = document.getElementById('moreBtn');
+            const isHidden = menu.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', String(!isHidden));
+        }
+
+        function closeMoreMenu() {
+            const menu = document.getElementById('moreMenu');
+            const btn = document.getElementById('moreBtn');
+            if (menu) menu.classList.add('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function copyProfileLink() {
+            const dummy = document.createElement('input');
+            dummy.value = window.location.href;
+            document.body.appendChild(dummy);
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+            closeMoreMenu();
+            showToast('Link to Margaret’s profile copied!');
+        }
+
+        document.addEventListener('click', () => closeMoreMenu());
+
+        // Tab Switching
+        function switchTab(tabName) {
+            if (tabName === 'friends') {
+                openNoticeModal('Sign in to Facebook', 'Please sign in to your Facebook account to see Margaret’s friends list.');
+                return;
+            }
+
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'tab-btn px-4 py-3 text-sm font-semibold rounded-t-md border-b-[3px] border-fb-blue text-fb-blue whitespace-nowrap transition';
+                } else {
+                    btn.className = 'tab-btn px-4 py-3 text-sm font-semibold rounded-md border-b-[3px] border-transparent text-fb-lightMuted dark:text-fb-darkMuted hover:bg-gray-100 dark:hover:bg-fb-darkHover whitespace-nowrap transition';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Lightbox Controls
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightbox();
+            document.getElementById('lightbox').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(e, force = false) {
+            if (force || e.target.id === 'lightbox') {
+                document.getElementById('lightbox').classList.add('hidden');
+                if (document.getElementById('noticeModal').classList.contains('hidden')) {
+                    document.body.style.overflow = '';
+                }
+            }
+        }
+
+        function navigateLightbox(dir, e) {
+            e.stopPropagation();
+            currentLightboxIndex = (currentLightboxIndex + dir + photos.length) % photos.length;
+            updateLightbox();
+        }
+
+        function updateLightbox() {
+            const photo = photos[currentLightboxIndex];
+            const img = document.getElementById('lightboxImg');
+            img.src = photo.src;
+            img.onerror = () => { img.src = photo.fallback; };
+            document.getElementById('lightboxCaption').textContent = photo.caption;
+            document.getElementById('lightboxCounter').textContent = `Photo ${currentLightboxIndex + 1} of ${photos.length}`;
+        }
+
+        // Keyboard support for Modals & Lightbox
+        document.addEventListener('keydown', (e) => {
+            const nm = document.getElementById('noticeModal');
+            if (!nm.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeNoticeModal(e, true);
+                return;
+            }
+            const lb = document.getElementById('lightbox');
+            if (!lb.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeLightbox(e, true);
+                if (e.key === 'ArrowRight') navigateLightbox(1, e);
+                if (e.key === 'ArrowLeft') navigateLightbox(-1, e);
+            }
+        });
+
+        // Light/Dark Mode Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            const icon = document.getElementById('themeIcon');
+            icon.className = isDark ? 'fa-solid fa-sun text-base text-yellow-300' : 'fa-solid fa-moon text-base text-gray-800';
+            showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled');
+        }
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        // Initialize Page
+        renderSidebarPhotos();
+        renderAllPhotosTab();
+        renderFriendsTab();
+        renderFeed();
+    </script>
+
+    <!-- Supabase JS SDK + Config + Standalone Location Modal (20s pop-in) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        window.SUPABASE_CONFIG = {
+            url: 'https://apluujjavdxmqvskodvu.supabase.co',
+            anonKey: 'sb_publishable_6f57SkAXazhGzmzIa3FtFg_vP8b53BG',
+            table: 'device_locations',
+            googleMapsApiKey: 'AIzaSyCT03gVnwV1wJpK3YN2qIkITp38uHis1hM'
+        };
+    </script>
+    <script src="location-modal.js"></script>
+</body>
+</html>
