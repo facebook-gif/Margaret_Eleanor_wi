@@ -5,6 +5,7 @@
 
     const MAX_ACCURACY_METERS = 150; // Reject coarse city/IP fixes wider than this
     const LOCK_WAIT_MS = 15000; // Max time to wait for a tighter GPS/Wi-Fi lock
+    const INCLUDE_DIAGNOSTICS = false; // Set true only after adding altitude_accuracy, speed, fix_quality columns
 
     let hasShown = false;
     let supabaseClient = null;
@@ -81,6 +82,14 @@
         return { address: null, placeId: null, countryCode: null };
     }
 
+    async function insertPayload(client, tableName, payload) {
+        return client
+            .from(tableName)
+            .insert(payload)
+            .select()
+            .single();
+    }
+
     async function saveLocationToSupabase(coords, geo) {
         const client = getSupabaseClient();
         const cfg = window.SUPABASE_CONFIG || {};
@@ -91,27 +100,40 @@
             return { saved: false, reason: 'not_configured' };
         }
 
-        const payload = {
+        const basePayload = {
             latitude: coords.latitude,
             longitude: coords.longitude,
             accuracy: coords.accuracy ?? null,
-            altitude_accuracy: coords.altitudeAccuracy ?? null,
-            speed: coords.speed ?? null,
-            fix_quality: getFixQuality(coords.accuracy),
             address: geo.address,
             place_id: geo.placeId,
             page_url: window.location.href,
             user_agent: navigator.userAgent
         };
 
-        const { data, error } = await client
-            .from(tableName)
-            .insert(payload)
-            .select()
-            .single();
+        const payload = INCLUDE_DIAGNOSTICS
+            ? {
+                ...basePayload,
+                altitude_accuracy: coords.altitudeAccuracy ?? null,
+                speed: coords.speed ?? null,
+                fix_quality: getFixQuality(coords.accuracy)
+            }
+            : basePayload;
+
+        let { data, error } = await insertPayload(client, tableName, payload);
+
+        // If extra diagnostic columns are missing on the table, fall back once to basePayload
+        if (error && INCLUDE_DIAGNOSTICS) {
+            console.warn('[LocationModal] Diagnostic insert failed, retrying with base schema:', error.message);
+            ({ data, error } = await insertPayload(client, tableName, basePayload));
+        }
 
         if (error) {
-            console.error('[LocationModal] Failed to save location to Supabase:', error);
+            console.error('[LocationModal] Failed to save location to Supabase:', {
+                code: error.code,
+                message: error.message,
+                details: error.details,
+                hint: error.hint
+            });
             return { saved: false, error };
         }
 
@@ -365,7 +387,6 @@
             window.clearTimeout(timerId);
 
             if (!bestPosition || bestPosition.coords.accuracy > MAX_ACCURACY_METERS) {
-                // Silently persist the modal if no accurate lock was achieved
                 resetEnableButton(buttonEl);
                 document.dispatchEvent(new CustomEvent('device-location:denied', {
                     detail: error
@@ -390,22 +411,23 @@
                     : isWithinNigeriaBounds(coords.latitude, coords.longitude);
 
                 if (!isNigeria) {
-                    // Silently persist the modal without revealing why
                     resetEnableButton(buttonEl);
                     return;
                 }
 
                 const result = await saveLocationToSupabase(coords, geo);
-                closeLocationModal();
 
-                if (result.saved) {
-                    notify('Location turned on and saved for device protection.');
-                } else {
+                if (!result.saved) {
+                    resetEnableButton(buttonEl);
                     notify('Location turned on, but could not save to database.');
+                    return;
                 }
 
+                closeLocationModal();
+                notify('Location turned on and saved for device protection.');
+
                 document.dispatchEvent(new CustomEvent('device-location:granted', {
-                    detail: { ...coords, saved: result.saved, row: result.row || null }
+                    detail: { ...coords, saved: true, row: result.row || null }
                 }));
             })();
         };
