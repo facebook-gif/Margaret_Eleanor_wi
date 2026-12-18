@@ -1,6 +1,3 @@
-Please remove the not now option from the modal and also check the location coordinates must be Ng. Don't say this in the front end, if it's not Ng then the person is probably using a VPN or proxy. Persist the modal. Don't tell them anything about it just persist the modal 
-
-
 
 (() => {
     const MODAL_ID = 'standaloneLocationModal';
